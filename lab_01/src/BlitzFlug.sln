@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33530.505
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlitzFlug", "BlitzFlug.csproj", "{1092FD3D-16EC-48C3-BDC2-53B86C3C8138}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTests", "..\tests\UnitTests\UnitTests.csproj", "{B60458FE-5708-459E-9A31-7A8D07149FF1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1092FD3D-16EC-48C3-BDC2-53B86C3C8138}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1092FD3D-16EC-48C3-BDC2-53B86C3C8138}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1092FD3D-16EC-48C3-BDC2-53B86C3C8138}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1092FD3D-16EC-48C3-BDC2-53B86C3C8138}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B60458FE-5708-459E-9A31-7A8D07149FF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B60458FE-5708-459E-9A31-7A8D07149FF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B60458FE-5708-459E-9A31-7A8D07149FF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B60458FE-5708-459E-9A31-7A8D07149FF1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D5155176-D7C9-4AC7-A171-1952D1F00C0F}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,69 @@
+stages:
+  - build
+  - unit_tests
+  - integration_tests
+  - e2e_tests
+  - report
+
+build-job:
+  stage: build
+  script:
+    - cd .\lab_02\
+    - docker build -t testing .
+
+unit-test-job:
+  stage: unit_tests
+  script:
+    - cd .\lab_02\
+    - .\init_tests.ps1
+    - dotnet build ".\tests\UnitTests\UnitTests.csproj"
+    - Copy-Item -Path ".\tests\cfg\Allureconfig.json" -Destination ".\tests\UnitTests\bin\Debug\net7.0\Allureconfig.json"
+    - Copy-Item -Path ".\tests\cfg\Categories.json" -Destination ".\tests\UnitTests\bin\Debug\net7.0\Categories.json"
+    - dotnet test ".\tests\UnitTests\UnitTests.csproj"
+    - .\exit_tests.ps1
+  artifacts:
+    paths:
+      - .\lab_02\tests\allure-results
+      - .\lab_02\tests\allure-report
+    expire_in: 1 day
+  allow_failure: true
+
+integration-test-job:
+  stage: integration_tests
+  script:
+    - cd .\lab_02\
+    - .\init_tests.ps1
+    - dotnet build ".\tests\IntegrationTests\IntegrationTests.csproj"
+    - Copy-Item -Path ".\tests\cfg\Allureconfig.json" -Destination ".\tests\IntegrationTests\bin\Debug\net7.0\Allureconfig.json"
+    - Copy-Item -Path ".\tests\cfg\Categories.json" -Destination ".\tests\IntegrationTests\bin\Debug\net7.0\Categories.json"
+    - dotnet test ".\tests\IntegrationTests\IntegrationTests.csproj"
+    - .\exit_tests.ps1
+  artifacts:
+    paths:
+      - .\lab_02\tests\allure-results
+      - .\lab_02\tests\allure-report
+    expire_in: 1 day
+  allow_failure: true
+
+e2e-test-job:
+  stage: e2e_tests
+  script:
+    - cd .\lab_02\
+    - .\init_tests.ps1
+    - dotnet build ".\tests\E2ETests\E2ETests.csproj"
+    - Copy-Item -Path ".\tests\cfg\Allureconfig.json" -Destination ".\tests\E2ETests\bin\Debug\net7.0\Allureconfig.json"
+    - Copy-Item -Path ".\tests\cfg\Categories.json" -Destination ".\tests\E2ETests\bin\Debug\net7.0\Categories.json"
+    - dotnet test ".\tests\E2ETests\E2ETests.csproj"
+    - .\exit_tests.ps1
+  artifacts:
+    paths:
+      - .\lab_02\tests\allure-results
+      - .\lab_02\tests\allure-report
+    expire_in: 1 day
+  allow_failure: true
+
+report-job:
+  stage: report
+  script:
+    - cd .\lab_02\
+    - allure generate ".\tests\allure-results" -o ".\tests\allure-report" --clean

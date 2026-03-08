@@ -1,0 +1,9 @@
+Id,Manufacturer,Model,EconomyClassNum,FirstClassNum,BusinessClassNum
+1,Airbus,A330,200,58,10
+2,Boeing,747,400,200,60
+3,Embraer,E-170,50,28,0
+4,Embraer,E-190,70,30,10
+5,Boeing,777,400,100,50
+6,Boeing,727,120,50,19
+7,Airbus,A320,100,30,20
+8,Boeing,737,100,60,29
